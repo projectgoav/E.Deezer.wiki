@@ -2,7 +2,7 @@
 
 Most methods in E.Deezer return a **Book** of the requested type. A book contains the total number of items in the Deezer library that matches the method you called. 
 
-To get data from the book you have to **read** it, by using the `read()` method. This method accepts 3 params:
+To get data from the book you have to **read** it, by using the `read()` method. This method accepts 2 params:
 - aStart -> Where you wish to start in the book
 - aCount -> The number of items you wish, starting at aStart
 
