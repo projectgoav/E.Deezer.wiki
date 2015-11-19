@@ -10,6 +10,11 @@
     * `/radio`
     * `/playlist`
 
+* Common Genre `genre/`
+
+* Genre `genre/[ID]`
+    * `/artists`
+
 * Playlist `playlist/[ID]`
     * `/tracks`
 
