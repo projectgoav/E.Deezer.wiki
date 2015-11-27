@@ -12,8 +12,16 @@
 
 * Common Genre `genre/`
 
+* Charts `/charts[GENRE ID]`
+    * `/albums`
+    * `/artists`
+    * `/playlists`
+    * `/tracks`
+
 * Genre `genre/[ID]`
     * `/artists`
+    * `/selection`
+    * `/releases`
 
 * Playlist `playlist/[ID]`
     * `/tracks`
