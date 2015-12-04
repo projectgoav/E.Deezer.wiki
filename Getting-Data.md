@@ -33,4 +33,5 @@ The example below shows how to obtain data from a search:
     var readTask = book.Read(0, 25);
 
     //Our readTask.Result should contain the 25 items requested
+    //Remember to catch any exceptions (like above)
     var items = readTask.Result.Data;
