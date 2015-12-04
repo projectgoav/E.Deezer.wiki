@@ -25,7 +25,7 @@ The example below shows how to obtain data from a search:
     catch(AggregateException ex) { Console.WriteLine(ex.GetBaseException().Message);  }
 
     //We have the Data - print the total number of results
-    var book = result.Result.Data;
+    var book = result.Result;
     Console.WriteLine(book.Total);
 
 
@@ -33,3 +33,4 @@ The example below shows how to obtain data from a search:
     var readTask = book.Read(0, 25);
 
     //Our readTask.Result should contain the 25 items requested
+    var items = readTask.Result.Data;
