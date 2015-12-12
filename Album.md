@@ -10,15 +10,15 @@
 
 ##Public Methods
 
--`GetTracks()`      
+####GetTracks()  
 API Reference = `album/[id]/tracks`    
 [[Custom Sizes|getting-data#custom-sizes]] = No  
 Returns: *IEnumerable\<[[ITrack|track]]\>* -  The Album's tracks.
 
--`GetCover(PictureSize aSize)`    
+####GetCover(PictureSize aSize)   
 Params: **aSize** - The size of image. Use PictureSize enum values SMALL, MEDIUM or LARGE.           
 Returns: *string* - The link to the image of the specified size or string.Empty if no image exists.        
 
--`HasCover(PictureSize aSize)`     
+####HasCover(PictureSize aSize)
 Params: **aSize** - The size of image. Use PictureSize enum values SMALL, MEDIUM or LARGE.         
 Returns: *bool* - True if image exists, otherwise false. 
