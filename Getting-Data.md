@@ -1,37 +1,69 @@
-# Getting Data
+*Note:* This page is for 2.X.X.X versions of E.Deezer and later. [[Previous Version|V1]]
 
-Most methods in E.Deezer return a **Book** of the requested type. A book contains the total number of items in the Deezer library that matches the method you called. 
+Every method in E.Deezer returns an [IEnumerable](https://msdn.microsoft.com/en-us/library/system.collections.ienumerable%28v=vs.100%29.aspx) collection. This can be easier iterated over, or stored in anything that implemented the **IEnumerable** interface - i.e [List](https://msdn.microsoft.com/en-us/library/6sh2ey19%28v=vs.100%29.aspx). 
 
-To get data from the book you have to **read** it, by using the `read()` method. This method accepts 2 params:
-- aStart -> Where you wish to start in the book
-- aCount -> The number of items you wish, starting at aStart
+This collection will be made up with on of the following interfaces, matching to an object in the Deezer API. Each object has a selection of methods where you are able to browse further into the Deezer library.
+```
+var genre = await Deezer.Browse.Genre.GetCommonGenre();    //Gets the most common Genre used by Deezer
+foreach(var g in genre)
+{
+    //For each genre, get up-to 40 of the newest releases.
+    var releases = await g.GetReleases(40);
 
-The callback function is passed a **Page** which contains a list of the data requested and a reference to where the starting point is.
+    /* Do something... */
+}
+```
+   
+*Click on one to see more information and available methods*
+* [[IAlbum|album]]
+* [[IArtist|artist]]
+* [[IGenre|genre]]
+* [[IPlaylist|playlist]]
+* [[ITrack|track]]
 
-The example below shows how to obtain data from a search:
+Example:
+```
+List<ITrack> tracks = Deezer.Browse.Charts.GetTracksChart();
+```
+All methods that make an API request are prefixed **Get**.
 
-    //Assuming you have setup your DeezerClient
-    //If not, see "Getting Started"
-    
-    //Perform the search
-    var result = Client.SearchAlbums("Abba");
+## Custom Sizes
 
-    //Wait for the task
-    try { result.Wait(); }
+Most methods to obtain data from the Deezer API have 3 different versions:
+```
+Get.....();                               //(A)
+Get.....(uint aCount);                    //(B)
+Get.....(uint aStart, uint aCount);       //(C)
+```
 
-    //Make sure to catch any exceptions that occur
-    //An exception may be thrown if the request fails
-    //or there is no active internet connection.
-    catch(AggregateException ex) { Console.WriteLine(ex.GetBaseException().Message);  }
+####A
+This version will return **up-to** * 25 items, starting at very first item.    
+Every request will have `index=0&limit=25` added to it.
 
-    //We have the Data - print the total number of results
-    var book = result.Result;
-    Console.WriteLine(book.Total);
+####B
+This version will return **up-to** * the number specified in *aCount* items, starting at the very first item.    
+Every request will have `index=0&limit=[aCount]` added to it.
 
+####C
+This version will return **up-to** * the number specified in *aCount*, starting at the item specified in *aStart*.    
+Every request will have `index=[aStart]&limit=[aCount]` added to it.
 
-    //Read the book to get the first 25 items
-    var readTask = book.Read(0, 25);
+\* If you specify more items in *aCount* than Deezer has in the library Deezer will return as many as it is able to.   
+[Read more about Global Parameters](http://developers.deezer.com/api/parameters)
 
-    //Our readTask.Result should contain the 25 items requested
-    //Remember to catch any exceptions (like above)
-    var items = readTask.Result.Data;
+## Exceptions
+
+Every API request E.Deezer makes can result in 2 types of exceptions being thrown:
+* Request Exceptions
+* Deezer Exceptions
+
+You must ensure you check for these.
+
+####Request Exceptions
+These exceptions will be related to the user's internet connection. **These exception generally mean that there is a problem with the internet connection.**    
+Examples:
+* The user doesn't have an active internet conneciton.
+* The request never recieved a response
+
+####Deezer Exceptions
+These exceptions are may occur if the request to the API was successful but Deezer didn't like something about it. These exceptions match exactly to those found in the [Deezer API Docs](http://developers.deezer.com/api/errors).
