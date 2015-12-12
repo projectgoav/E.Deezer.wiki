@@ -1,5 +1,7 @@
 # E.Deezer Wiki
 
+*Note:* Version 1.X.X.X have been deprecated. Please use a 2.X.X.X package.
+
 Current **stable** version: [1.0.0.104](www.nuget.org/packages/E.Deezer)
 
 
@@ -14,10 +16,7 @@ Current **stable** version: [1.0.0.104](www.nuget.org/packages/E.Deezer)
     - [[Genre|genre]]
     - [[Playlist|playlist]]
     - [[Track|track]]
-
-
-
-
+* [[Migrating from V1 to V2|v12v2]]
 
 ###A Note about versioning
 
