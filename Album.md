@@ -12,7 +12,7 @@
 
 ####GetTracks()  
 API Reference = `album/[id]/tracks`    
-[[Custom Sizes|getting-data#custom-sizes]] = No  
+[[Custom Sizes|getting-data#custom-sizes]] = **No**   
 Returns: *IEnumerable\<[[ITrack|track]]\>* -  The Album's tracks.
 
 ####GetCover(PictureSize aSize)   
