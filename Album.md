@@ -12,7 +12,8 @@
 
 -`GetTracks()`      
 API Reference = `album/[id]/tracks`    
-Returns: The Album's tracks. **This doesn't support custom sizes. See - [[ Getting Data|getting-data#custom-sizes]]**    
+**[[Custom Sizes|getting-data#custom-sizes]] = No  
+Returns: The Album's tracks.
 
 -`GetCover(PictureSize aSize)`    
 Params:
