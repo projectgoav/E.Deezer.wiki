@@ -8,7 +8,7 @@ Current **stable** version: [1.0.0.104](www.nuget.org/packages/E.Deezer)
 ## Index
 * [[Getting Started|getting-started]]
 * [[Getting Data|getting-data]]
-* [[Browsing|browse]]
+* [[Browsing|browsing]]
 * [[Searching|searching]]
 * Deezer Object References
     - [[Album|album]]
