@@ -29,7 +29,7 @@ All methods that make an API request are prefixed **Get**.
 
 ## Custom Sizes
 
-Most methods to obtain data from the Deezer API have 3 different versions:
+Most methods to obtain data from the Deezer API have 3 different versions. Methods which don't are marked in their respective object's documentation page (*See Above*). The versions are as follows:
 ```
 Get.....();                               //(A)
 Get.....(uint aCount);                    //(B)
