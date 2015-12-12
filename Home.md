@@ -10,13 +10,14 @@ Current **stable** version: [1.0.0.104](www.nuget.org/packages/E.Deezer)
 * [[Getting Data|getting-data]]
 * [[Browsing|browse]]
 * [[Searching|searching]]
-* [[Deezer Items|items]]
+* Deezer Object References
     - [[Album|album]]
     - [[Artist|artist]]
     - [[Genre|genre]]
     - [[Playlist|playlist]]
     - [[Track|track]]
-* [[Migrating from V1 to V2|v12v2]]
+<TODO>
+<[[Migrating from V1 to V2|v12v2]]>
 
 ###A Note about versioning
 
