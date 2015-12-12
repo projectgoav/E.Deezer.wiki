@@ -2,6 +2,13 @@ You can browse the Deezer library through the *Deezer* object returned when [[cr
 
 The browse endpoint provides quick access to common parts of the Deezer API:
 
+```
+var commonGenre = await Deezer.Browse.Genre.GetCommonGenre() //Gets common genre used in Deezer library
+
+//Gets the latest playlist chart for the default ('All') genre
+var playlistChart = await Deezer.Browse.Charts.GetPlaylistChart() 
+```
+
 ###Genre
 ####GetCommonGenre() 
 API Reference = `genre/`    
