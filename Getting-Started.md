@@ -1,4 +1,11 @@
-# Getting Started
+#Getting Started
+
+*Note:* This page is for 2.X.X.X versions of E.Deezer or later. [Previous Version](#V1)
+
+
+#V1
+
+*Note:* This **only** applies to 1.X.X.X version of E.Deezer. [Current Version](#Getting Started)
 
 The easiest way to get started is download our [Nuget Package](www.nuget.org/packages/E.Deezer)
 
