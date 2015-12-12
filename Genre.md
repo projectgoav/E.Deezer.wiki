@@ -35,7 +35,7 @@ API Reference = `chart/[id]/playlists`
 Returns: *IEnumerable\<[[IPlaylist|playlist]]\>* -  The playlists in the chart for this Genre.
 
 ####GetTrackChart()  
-API Reference = `chart/[id]tracks`    
+API Reference = `chart/[id]/tracks`    
 [[Custom Sizes|getting-data#custom-sizes]] = Yes   
 Returns: *IEnumerable\<[[ITrack|track]]\>* -  The tracks in the chart for this Genre.
 
