@@ -1,4 +1,4 @@
-You can browse the Deezer API through the *Deezer* object returned when [[creating a session|getting-started]]. 
+You can browse the Deezer library through the *Deezer* object returned when [[creating a session|getting-started]]. 
 
 The browse endpoint provides quick access to common parts of the Deezer API:
 
