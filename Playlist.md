@@ -13,7 +13,7 @@
 
 ####GetTracks()  
 API Reference = `album/[id]/tracks`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes 
+[[Custom Sizes|getting-data#custom-sizes]] = Yes      
 Returns: *IEnumerable\<[[ITrack|track]]\>* -  The Playlist's tracks.
 
 ####GetPicture(PictureSize aSize)   
