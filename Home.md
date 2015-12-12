@@ -2,7 +2,8 @@
 
 *Note:* Version 1.X.X.X have been deprecated. Please use a 2.X.X.X package.
 
-Current **stable** version: [1.0.0.104](www.nuget.org/packages/E.Deezer)
+[Newest **Beta** version](http://www.nuget.org/packages/E.Deezer)    
+[Deprecated version: 1.1.0.117](http://www.nuget.org/packages/E.Deezer/1.1.0.117)
 
 
 ## Index
