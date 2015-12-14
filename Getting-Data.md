@@ -40,6 +40,8 @@ Get.....(uint aStart, uint aCount);       //(C)
 This version will return **up-to** * 25 items, starting at very first item.    
 Every request will have `index=0&limit=25` added to it.
 
+The default value is 25, however this can be changed, using the overload `DeezerSession.CreateNew(uint aDefaultResponseSize)` method. Any calls to **A** will use this value instead.
+
 ####B
 This version will return **up-to** * the number specified in *aCount* items, starting at the very first item.    
 Every request will have `index=0&limit=[aCount]` added to it.
