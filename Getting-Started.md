@@ -12,7 +12,7 @@ E.Deezer requires you to create a **Session** before being able to use the API. 
  var Deezer = DeezerSession.CreateNew();
 ```
 
-This will return a **Deezer** object which you will use to [[browse|browse]] and [[search|searching]] the Deezer API with .NET!  
+This will return a **Deezer** object which you will use to [[browse|browsing]] and [[search|searching]] the Deezer API with .NET!  
 
 Example:     
 ```
