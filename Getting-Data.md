@@ -59,7 +59,18 @@ Every API request E.Deezer makes can result in 2 types of exceptions being throw
 * Request Exceptions
 * Deezer Exceptions
 
-You must ensure you check for these.
+And as of V2.1.0:
+* OAuth Exceptions
+
+You must ensure you check for these. The best way to do this is wrap your API call in a try/catch.
+
+```
+try { Deezer.Some.Call(); }
+catch (Exception e)
+{
+  /* Process Exception... */
+}
+```
 
 ####Request Exceptions
 These exceptions will be related to the user's internet connection. **These exception generally mean that there is a problem with the internet connection.**    
@@ -69,3 +80,6 @@ Examples:
 
 ####Deezer Exceptions
 These exceptions are may occur if the request to the API was successful but Deezer didn't like something about it. These exceptions match exactly to those found in the [Deezer API Docs](http://developers.deezer.com/api/errors).
+
+####OAuthExceptions
+As of V2.1.0, an OAuth expcetion may occur when calling a [[ user | user]] method. These are caused if your provided **access token** is no longer valid or it doesn't give E.Deezer the permissions it needs to perform the operation. [[Read More | OAuth]]
