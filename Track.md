@@ -4,6 +4,7 @@
 - Id *(uint)* - Deezer ID of this Track
 - Title *(string)* - Title of this Track
 - Link *(string)* - www.deezer.com link to this Track
+- Preview *(string)* - Url to a 30second preview of this Track **(V2.1.0 and later only)**
 - Duration *(uint)* - Duration of this Track *(In Seconds)*
 - ReleaseDate *(DateTime)* - The release date for this Track
 - Explicit *(bool)* - Set to true if this Track contains explicit content
