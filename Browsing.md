@@ -1,39 +1,37 @@
-You can browse the Deezer library through the *Deezer* object returned when [[creating a session|getting-started]]. 
+# Browsing
 
-The browse endpoint provides quick access to common parts of the Deezer API:
+## Genre
 
+A list of the common [[genre|genre]] can be fetched once you have [[created a session|getting-started]].
+
+- **GetCommonGenre doesn't support pagination.**
+
+```C#
+var genre = await Deezer.Genre.GetCommonGenre();
 ```
-var commonGenre = await Deezer.Browse.Genre.GetCommonGenre() //Gets common genre used in Deezer library
 
-//Gets the latest playlist chart for the default ('All') genre
-var playlistChart = await Deezer.Browse.Charts.GetPlaylistChart() 
+## Charts
+
+Deezer has charts for [[albums|album]], [[artists|artist]], [[playlists|playlist]] and [[tracks|track]] which can be fetched via `Deezer.Charts` once you have [[created a session|getting-started]].
+
+Charts can be fetched individually or altogether. An optional `genreId` or E.Deezer `IGenre` object can be specifed to restrict the charts to that genre.
+
+- **All chart methods have support for [[pagination|getting-started#pagination]].**
+- **Deezer doesn't maintain charts for all genres and of all types.**
+
+
+```C#
+var currentChart = await Deezer.Charts.GetChart();  //Gets album, artist, playlist & track chart
+
+var trackChart = await Deezer.Charts.GetTrackChart(); //Gets only the track chart
+
+var genrePlaylistChart = await Deezer.Charts.GetPlaylistChart(10); //Gets the playlist chart for the genre with id 12. Genre can be fetched via Deezer.Genre.GetCommonGenre()
+
+var top50 = await Deezer.Charts.GetAlbumChart(aCount: 50); //Gets top 50 albums
 ```
 
-###Genre
-####GetCommonGenre() 
-API Reference = `genre/`    
-[[Custom Sizes|getting-data#custom-sizes]] = **No**   
-Returns: *IEnumerable\<[[IGenre|genre]]\>* -  A collection of the most common genre in the Deezer library
 
-----
+## Current User
 
-###Charts
-####GetAlbumChart()  
-API Reference = `chart/0/albums`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[IAlbum|album]]\>* -  The albums in the chart for the default ('All') genre.
+Please see: [[user|user]]
 
-####GetArtistChart()  
-API Reference = `chart/0/artists`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[IArtist|artist]]\>* -  The artists in the chart for the default ('All') genre.
-
-####GetPlaylistChart()  
-API Reference = `chart/0/playlists`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[IPlaylist|playlist]]\>* -  The playlists in the chart for the default ('All') genre.
-
-####GetTrackChart()  
-API Reference = `chart/0/tracks`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[ITrack|track]]\>* -  The tracks in the chart for the default ('All') genre.
