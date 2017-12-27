@@ -1,37 +1,31 @@
+# Album
+
 [Deezer API Reference](http://developers.deezer.com/api/album)
 
-##Public Properties
+## Properties
 
-- Id _(uint)_ - Deezer ID of this Album
-- Title _(string)_ - Title of this Album
-- Link _(string)_ - www.deezer.com link to this Album
-- ArtistName _(string)_ - Name of Album's artist
-- Artist _([[IArtist|artist]])_ - Album's artist object
-- Rating _(int)_ - User's Rating of this Album _**(from V2.2.0 and later)**_
+A number of properties are yet to be supported.
 
-*Note* - The *Rating* will always be 0 unless an access token has been provided or the user associated with the access token has not yet rated the Album.
+- UPC
+- ShareLink
+- Genre
+- Duration
+- Fans
+- Type
+- Availability
+- Explicit Lyrics
+- Contributors
 
-##Public Methods
+**Rating will always be 0 unless a [[user is logged in|user#login]] or that user has yet to rate the album.**
 
-####GetTracks()  
-API Reference = `album/[id]/tracks`    
-[[Custom Sizes|getting-data#custom-sizes]] = **No**   
-Returns: _IEnumerable\<[[ITrack|track]]\>_ -  The Album's tracks.
+## Cover Image
 
-####Rate(int aRating)
-API Reference = `album/[id]?note=[aRating]`       
-Permissions = `basic_access`       
-Returns: _bool_ - True if successful, False if something went wrong.       
-Exceptions:     
-* **ArguementOutOfRangeException** - Thrown if the rating is not within the range 1-5 (inclusive); 
-* **NotLoggedInException** - Thrown if there is no active access token (See [OAuth])
-* **DeezerPermissionsException** - Thrown if the access token provided doesn't have the required rights for this operation. 
+You can check if the album has an image and get it's URL via the `[Has|Get]Picture` methods using the `PictureSize` enum to specify a size. 
 
+## Tracklist
 
-####GetCover(PictureSize aSize)   
-Params: **aSize** - The size of image. Use PictureSize enum values SMALL, MEDIUM or LARGE.           
-Returns: _string_ - The link to the image of the specified size or string.Empty if no image exists.        
+An album's tracklist can be fetched via `GetTracklist()` method. This doesn't support pagination.
 
-####HasCover(PictureSize aSize)
-Params: **aSize** - The size of image. Use PictureSize enum values SMALL, MEDIUM or LARGE.         
-Returns: _bool_ - True if image exists, otherwise false. 
+## Rating and Favouriting
+
+Once a [[user is logged in|user#login]] an album can be rated and favourited via the appropriated named methods.
