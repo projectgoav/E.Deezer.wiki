@@ -1,30 +1,11 @@
-You can seach the Deezer Library through the *Deezer* object returned when [[creating a session|getting-started]]. 
+# Searching
 
-The search endpoint provides access to the search methods of the Deezer API:
+A search can be conducted once a [[session has been created|getting-started]] for [[albums|album]], [[artists|artist]], [[playlists|playlist]], [[tracks|track]] and [[radio|radio]]. 
+
+- **Search methods support [[pagination|getting-started#pagination]]**
+
+```C#
+var artistSearch = await Deezer.Search.Artists("Skillet"); //Search for artists named 'Skillet'
+
+var trackSearch = await Deezer.Search.Tracks("love", aCount: 100); //Find the first 100 tracks which contain 'love'
 ```
-var search = await Deezer.Search.Tracks("Query") //Searching for tracks
-```
-
-####Albums(aQuery)  
-Params: **aQuery** - A search term    
-API Reference = `search/albums?q=[aQuery]`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[IAlbum|album]]\>* -  The albums in the chart for the default ('All') genre.
-
-####Artists(aQuery)  
-Params: **aQuery** - A search term   
-API Reference = `search/artists?q=[aQuery]`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[IArtist|artist]]\>* -  The artists in the chart for the default ('All') genre.
-
-####Playlists(aQuery)  
-Params: **aQuery** - A search term   
-API Reference = `search/playlists?q=[aQuery]`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[IPlaylist|playlist]]\>* -  The playlists in the chart for the default ('All') genre.
-
-####Tracks(aQuery)  
-Params: **aQuery** - A search term   
-API Reference = `search/tracks?q=[aQuery]`    
-[[Custom Sizes|getting-data#custom-sizes]] = Yes   
-Returns: *IEnumerable\<[[ITrack|track]]\>* -  The tracks in the chart for the default ('All') genre.
