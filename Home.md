@@ -4,7 +4,6 @@
 
 ## Index
 * [[Getting Started|getting-started]]
-* [[Getting Data|getting-data]]
 * [[Browsing|browsing]]
 * [[Searching|searching]]
 <TODO>
